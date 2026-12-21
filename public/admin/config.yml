@@ -61,13 +61,21 @@ collections:
         label: Resumen
         widget: text
         hint: Se muestra en las tarjetas del blog (1-2 líneas).
+      - name: draft
+        label: Borrador
+        widget: boolean
+        default: false
+        required: false
+        hint: Activado = el artículo se guarda pero NO aparece en el sitio. Desactívelo para publicarlo.
       - name: image
         label: Imagen principal
         widget: image
+        required: false
         hint: Foto horizontal, idealmente de 1200 px de ancho o más. Mejor subirla que pegar un enlace externo (si el sitio externo la borra, desaparece).
       - name: imageAlt
         label: Descripción de la imagen
         widget: string
+        required: false
         hint: Qué se ve en la foto (para accesibilidad y Google).
       - name: body
         label: Contenido

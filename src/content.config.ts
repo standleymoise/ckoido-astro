@@ -10,8 +10,11 @@ const blog = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       excerpt: z.string(),
-      image: image(),
-      imageAlt: z.string(),
+      // Opcional: si el artículo no trae foto se usa una de las del blog (ver data/blog.ts).
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      // Borrador: el artículo queda guardado pero no aparece en el sitio.
+      draft: z.boolean().default(false),
     }),
 });
 

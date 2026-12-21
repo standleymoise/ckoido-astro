@@ -6,6 +6,7 @@ excerpt: |-
   Lista los 5 artículos del blog y permite crear, editar y borrar.
 image: https://picsum.photos/id/371/1920/1280.webp
 imageAlt: Test
+draft: true
 ---
 
 **Lo que hace:**

@@ -93,6 +93,10 @@ El blog se edita desde **https://standleymoise.github.io/ckoido-astro/admin/** c
 **Qué pasa al guardar:** el panel hace un commit en `main` con el artículo (`src/content/blog/<slug>.md`)
 y su imagen (`src/assets/blog/`), y GitHub Actions vuelve a publicar el sitio en 1-2 minutos.
 
+- **Borrador:** con el interruptor «Borrador» activado el artículo se guarda pero no aparece en el sitio
+  (así está «Testing blog», que no forma parte del Figma).
+- **Sin foto:** la imagen es opcional; si falta, la tarjeta usa una foto genérica del blog y el sitio no se rompe.
+
 La persona necesita acceso de escritura al repo (colaboradora en GitHub). En local (`npm run dev`)
 el panel está en `http://localhost:4321/ckoido-astro/admin/index.html` y permite «Trabajar con un repositorio local».
 
