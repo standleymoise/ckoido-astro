@@ -89,7 +89,7 @@ El sitio los lee al construirse (`src/data/blog.ts`, variable `WP_URL`).
 - Las visitas que entran a `/wp` pasan al sitio; WordPress no aparece en Google.
 
 **Publicación:** una sola tarjeta de Dokploy (Compose) con `frontend` (`/`) y `wordpress` (`/wp`).
-Los cambios de código en `main` se publican con el botón *Deploy* de la tarjeta.
+La tarjeta está conectada a este repositorio: cada cambio que se sube a `main` se publica solo.
 
 ## Formularios (Formspree)
 
