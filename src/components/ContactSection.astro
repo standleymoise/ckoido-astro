@@ -1,8 +1,8 @@
 ---
 // Tarjeta de contacto (Figma: Frame 7 «Contacto» y final de Inicio).
-// El formulario envía a Formspree (ver src/data/formularios.ts y .env.example).
+// El formulario envía a WordPress (ver src/data/formularios.ts).
 import { farmacias, direccion, telHref, url } from '../data/sitio';
-import { formspree } from '../data/formularios';
+import { urlFormulario } from '../data/formularios';
 ---
 <section class="contacto container" aria-labelledby="contacto-titulo">
   <div class="card">
@@ -30,15 +30,14 @@ import { formspree } from '../data/formularios';
     <div class="form-wrap">
     <form
       class="form"
-      action={formspree.contacto || '#'}
+      action={urlFormulario}
       method="post"
-      data-formspree
+      data-formulario
       data-ok="¡Gracias por escribirnos! Le responderemos pronto."
     >
-      <input type="hidden" name="_subject" value="Nuevo mensaje desde ckoido.com" />
       <input type="hidden" name="formulario" value="Contacto" />
-      <!-- Trampa anti-spam de Formspree: los humanos no la ven ni la llenan -->
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+      <!-- Trampa anti-spam: los humanos no la ven ni la llenan -->
+      <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
       <div class="campo">
         <label for="contacto-nombre">Nombre</label>
         <input id="contacto-nombre" name="nombre" type="text" required autocomplete="given-name" placeholder="Ingresa tu nombre" />
@@ -67,7 +66,7 @@ import { formspree } from '../data/formularios';
 </section>
 
 <script>
-  import '../scripts/formspree';
+  import '../scripts/formularios';
 </script>
 
 <style>

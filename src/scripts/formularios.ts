@@ -1,14 +1,12 @@
-// Envío de formularios a Formspree sin salir de la página.
-// Cada <form data-formspree> necesita un elemento [data-estado] (aria-live) para los mensajes.
-// Sin JavaScript, el formulario hace un POST normal a Formspree (que muestra su propia página de gracias).
+// Envío de los formularios a WordPress (plugin wordpress/ckoido-blog) sin salir de la página.
+// Cada <form data-formulario> necesita un elemento [data-estado] (aria-live) para los mensajes.
 
-type Mensajes = { ok: string; error: string; enviando: string; sinConfig: string };
+type Mensajes = { ok: string; error: string; enviando: string };
 
 const porDefecto: Mensajes = {
   ok: '¡Gracias! Recibimos su mensaje.',
   error: 'No se pudo enviar. Revise su conexión e intente de nuevo.',
   enviando: 'Enviando…',
-  sinConfig: 'Este formulario todavía no está configurado.',
 };
 
 function iniciar(form: HTMLFormElement) {
@@ -18,7 +16,6 @@ function iniciar(form: HTMLFormElement) {
     ok: form.dataset.ok || porDefecto.ok,
     error: porDefecto.error,
     enviando: porDefecto.enviando,
-    sinConfig: porDefecto.sinConfig,
   };
 
   const mostrar = (texto: string, tipo: 'ok' | 'error' | 'info') => {
@@ -29,11 +26,6 @@ function iniciar(form: HTMLFormElement) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.action || form.getAttribute('action') === '#') {
-      mostrar(mensajes.sinConfig, 'error');
-      return;
-    }
-
     const textoBoton = boton?.textContent;
     if (boton) {
       boton.disabled = true;
@@ -52,8 +44,8 @@ function iniciar(form: HTMLFormElement) {
         mostrar(mensajes.ok, 'ok');
       } else {
         const data = await res.json().catch(() => null);
-        const detalle = data?.errors?.map((x: { message: string }) => x.message).join(' ');
-        mostrar(detalle ? `${mensajes.error} (${detalle})` : mensajes.error, 'error');
+        // 400 y 429 traen una explicación pensada para la persona («Revise el correo electrónico.»).
+        mostrar([400, 429].includes(res.status) && data?.message ? data.message : mensajes.error, 'error');
       }
     } catch {
       mostrar(mensajes.error, 'error');
@@ -66,4 +58,4 @@ function iniciar(form: HTMLFormElement) {
   });
 }
 
-document.querySelectorAll<HTMLFormElement>('form[data-formspree]').forEach(iniciar);
+document.querySelectorAll<HTMLFormElement>('form[data-formulario]').forEach(iniciar);

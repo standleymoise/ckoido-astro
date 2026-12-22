@@ -1,7 +1,7 @@
 ---
 import { url } from '../data/sitio';
-// Bloque de suscripción. Envía a Formspree (ver src/data/formularios.ts y .env.example).
-import { formspree } from '../data/formularios';
+// Bloque de suscripción. Envía a WordPress (ver src/data/formularios.ts).
+import { urlFormulario } from '../data/formularios';
 ---
 <section class="newsletter container" aria-labelledby="newsletter-titulo">
   <div class="card">
@@ -16,14 +16,13 @@ import { formspree } from '../data/formularios';
     <div class="suscripcion">
       <form
         class="form"
-        action={formspree.boletin || '#'}
+        action={urlFormulario}
         method="post"
-        data-formspree
+        data-formulario
         data-ok="¡Listo! Ya es parte de la familia de CK Oído."
       >
-        <input type="hidden" name="_subject" value="Nueva suscripción al boletín de ckoido.com" />
         <input type="hidden" name="formulario" value="Boletín" />
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+        <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
         <label class="sr-only" for="newsletter-email">Correo electrónico</label>
         <input id="newsletter-email" name="email" type="email" required placeholder="Ingrese su correo" autocomplete="email" />
         <button type="submit">Suscríbase</button>
@@ -34,7 +33,7 @@ import { formspree } from '../data/formularios';
 </section>
 
 <script>
-  import '../scripts/formspree';
+  import '../scripts/formularios';
 </script>
 
 <style>

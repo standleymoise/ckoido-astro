@@ -87,27 +87,12 @@ El sitio los lee al construirse (`src/data/blog.ts`, variable `WP_URL`).
 **Publicación:** una sola tarjeta de Dokploy (Compose) con `frontend` (`/`) y `wordpress` (`/wp`).
 La tarjeta está conectada a este repositorio: cada cambio que se sube a `main` se publica solo.
 
-## Formularios (Formspree)
+## Formularios (WordPress)
 
-Los formularios de **Contacto** y **Boletín** envían a [Formspree](https://formspree.io) sin salir de la página.
+**Contacto** y **Boletín** se envían a WordPress sin salir de la página (`wordpress/ckoido-blog/formularios.php`).
 
-Ya están creados en la cuenta de Formspree (proyecto «CK Oído») y configurados por defecto en `src/data/formularios.ts`:
-`CK Oído – Contacto` → `mgaklyon` y `CK Oído – Boletín` → `mvkabrzl`. Los mensajes se ven en el panel de Formspree y llegan al correo de la cuenta.
-
-Para usar otros formularios:
-
-1. Crear los dos formularios abriendo estos enlaces (piden iniciar sesión o crear la cuenta en Formspree, y crean el formulario con sus campos ya validados):
-   - [Contacto](https://formspree.io/claim?name=CK+O%C3%ADdo+%E2%80%93+Contacto&project=CK+O%C3%ADdo&field.nombre=text,required,maxlength:100&field.apellidos=text,maxlength:100&field.email=email,required&field.telefono=text,maxlength:30&field.mensaje=text,required,maxlength:5000&field.formulario=text,maxlength:30)
-   - [Boletín](https://formspree.io/claim?name=CK+O%C3%ADdo+%E2%80%93+Bolet%C3%ADn&project=CK+O%C3%ADdo&field.email=email,required&field.formulario=text,maxlength:30)
-2. Copiar el ID del formulario: es la parte final de la URL `https://formspree.io/f/<ID>`.
-3. Copiar `.env.example` como `.env` y completarlo (o definir las mismas variables en el hosting):
-
-   ```env
-   PUBLIC_FORMSPREE_CONTACTO=<ID>
-   PUBLIC_FORMSPREE_BOLETIN=<ID>
-   ```
-
-4. Volver a ejecutar `npm run build` (los IDs se incluyen al construir el sitio).
-
-Mientras no haya ID, los formularios muestran «Este formulario todavía no está configurado» al enviarlos.
-Cada envío incluye un asunto, un campo `formulario` («Contacto» o «Boletín») para distinguirlos y la trampa anti-spam `_gotcha`.
+- Cada envío queda guardado en el panel → **Mensajes**, aunque el correo falle.
+- Avisa por correo a las direcciones de **Mensajes → Ajustes**.
+- El correo sale por SMTP: en Dokploy → Environment se cargan `CKOIDO_SMTP_HOST`, `CKOIDO_SMTP_PUERTO` (465),
+  `CKOIDO_SMTP_USUARIO` y `CKOIDO_SMTP_CLAVE`, y se le da *Deploy*. Sin esos datos solo se guardan los mensajes.
+- Anti-spam: campo trampa y máximo 6 envíos por hora por conexión.

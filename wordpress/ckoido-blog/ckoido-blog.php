@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: CK Oído – Blog del sitio
- * Description: Une este WordPress con el sitio de CK Oído (Astro). Al publicar, editar o quitar un artículo, el sitio se actualiza solo. WordPress queda solo como panel: las visitas van siempre al sitio.
- * Version: 1.0.0
+ * Plugin Name: CK Oído – Blog y formularios del sitio
+ * Description: Une este WordPress con el sitio de CK Oído (Astro). Al publicar, editar o quitar un artículo, el sitio se actualiza solo. Recibe los formularios de Contacto y Boletín (menú «Mensajes»). WordPress queda solo como panel: las visitas van siempre al sitio.
+ * Version: 1.1.0
  * Requires PHP: 8.0
  *
  * El aviso de publicación (webhook de Dokploy) se carga desde Dokploy con la variable
@@ -10,6 +10,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/formularios.php';
 
 const CKOIDO_EVENTO = 'ckoido_publicar';
 

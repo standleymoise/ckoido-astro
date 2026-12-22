@@ -5,7 +5,7 @@
 import type { ImageMetadata } from 'astro';
 import fotoPorDefecto from '../assets/blog/piscina.png';
 
-const wpUrl = (process.env.WP_URL || 'https://ckoido.giftsmg.com/wp').replace(/\/$/, '');
+export const wpUrl = (process.env.WP_URL || 'https://ckoido.giftsmg.com/wp').replace(/\/$/, '');
 
 export interface Post {
   /** Slug del artículo: /blog/<id>/ */

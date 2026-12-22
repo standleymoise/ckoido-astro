@@ -52,6 +52,12 @@ services:
       LSOC_PREFIX: ${LSOC_PREFIX}
       WP_WEBHOOK_PUBLICAR: ${WP_WEBHOOK_PUBLICAR:-}
 
+      # Correo de los formularios (opcional; sin esto los mensajes solo se guardan en el panel)
+      CKOIDO_SMTP_HOST: ${CKOIDO_SMTP_HOST:-}
+      CKOIDO_SMTP_PUERTO: ${CKOIDO_SMTP_PUERTO:-465}
+      CKOIDO_SMTP_USUARIO: ${CKOIDO_SMTP_USUARIO:-}
+      CKOIDO_SMTP_CLAVE: ${CKOIDO_SMTP_CLAVE:-}
+
     volumes:
       - wp_app:/var/www/vhosts/localhost/html
       - lsws_conf:/usr/local/lsws/conf
@@ -246,6 +252,11 @@ services:
           wp option update ckoido_webhook "$$WP_WEBHOOK_PUBLICAR" --autoload=no --path="$$DOCROOT" --allow-root >/dev/null 2>&1 \
             && echo "Webhook de publicación guardado." || echo "Webhook de publicación: sin cambios."
         fi
+
+        # Correo de los formularios: de Dokploy a wp-config.php (igual que los datos de la base)
+        for var in CKOIDO_SMTP_HOST CKOIDO_SMTP_PUERTO CKOIDO_SMTP_USUARIO CKOIDO_SMTP_CLAVE; do
+          wp config set "$$var" "$${!var:-}" --type=constant --path="$$DOCROOT" --allow-root >/dev/null
+        done
 
         # Set permissions expected by the OpenLiteSpeed Docker environment
         chown -R 1000:1000 "$$DOCROOT"
