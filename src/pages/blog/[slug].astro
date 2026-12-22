@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import PageTitle from '../../components/PageTitle.astro';
@@ -24,7 +23,6 @@ interface Props {
 
 const { post, otros } = Astro.props;
 const { title, date, excerpt, image, imageAlt } = post.data;
-const { Content } = await render(post);
 
 const aqui = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const jsonLd = {
@@ -57,9 +55,7 @@ const jsonLd = {
         />
         <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
         <h1>{title}</h1>
-        <div class="contenido">
-          <Content />
-        </div>
+        <div class="contenido" set:html={post.html} />
       </article>
 
       {otros.length > 0 && (
@@ -138,6 +134,25 @@ const jsonLd = {
   .contenido :global(ol) {
     margin: 0.5em 0;
     padding-left: 1.3em;
+  }
+
+  /* Fotos y videos que se agregan dentro del artículo en WordPress */
+  .contenido :global(figure) {
+    margin: 1.2em 0;
+  }
+  .contenido :global(img) {
+    height: auto;
+    border-radius: 16px;
+  }
+  .contenido :global(iframe) {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .contenido :global(figcaption) {
+    margin-top: 0.5em;
+    font-size: 0.8em;
   }
 
   .lateral ul {

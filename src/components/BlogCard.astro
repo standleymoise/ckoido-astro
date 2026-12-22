@@ -2,12 +2,11 @@
 // Tarjeta de entrada del blog (Figma: grupos «Nuestro Blog» de Inicio y barra lateral de Blog).
 // Ocupa todo el ancho de su columna: el contenedor (grid) decide el tamaño.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import { rutas } from '../data/sitio';
-import { formatDate } from '../data/blog';
+import { formatDate, type Post } from '../data/blog';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: Post;
   /** Versión algo más pequeña para la barra lateral del artículo. */
   compact?: boolean;
 }
