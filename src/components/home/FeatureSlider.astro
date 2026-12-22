@@ -169,12 +169,16 @@ const tarjetas = [
     color: var(--texto);
   }
 
+  /* :global: los botones los crea el script, así que no llevan la marca de estilos de Astro */
+  .puntos[hidden] {
+    display: none;
+  }
   .puntos {
     display: flex;
     justify-content: center;
     margin-top: clamp(0px, 0.4vw, 8px);
   }
-  .puntos button {
+  .puntos :global(button) {
     width: 24px;
     height: 24px;
     margin-inline: -5px;
@@ -185,7 +189,7 @@ const tarjetas = [
     display: grid;
     place-items: center;
   }
-  .puntos button::before {
+  .puntos :global(button::before) {
     content: '';
     width: 9.6px;
     height: 9.6px;
@@ -193,13 +197,13 @@ const tarjetas = [
     background: #d9d9d9;
     transition: background-color 0.2s, transform 0.2s;
   }
-  .puntos button:hover::before {
+  .puntos :global(button:hover::before) {
     background: #f28aa2;
   }
-  .puntos button[aria-current='true']::before {
+  .puntos :global(button[aria-current='true']::before) {
     background: var(--rojo);
   }
-  .puntos button:focus-visible {
+  .puntos :global(button:focus-visible) {
     outline-offset: -2px;
     border-radius: 50%;
   }
