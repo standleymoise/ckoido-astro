@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CK Oído – Blog y formularios del sitio
  * Description: Une este WordPress con el sitio de CK Oído (Astro). Al publicar, editar o quitar un artículo, el sitio se actualiza solo. Recibe los formularios de Contacto y Boletín (menú «Mensajes»). WordPress queda solo como panel: las visitas van siempre al sitio.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires PHP: 8.0
  *
  * El aviso de publicación (webhook de Dokploy) se carga desde Dokploy con la variable
@@ -28,11 +28,12 @@ add_filter(
 	10,
 	2
 );
-// Quien entra a WordPress sin sesión pasa al sitio. Con sesión se puede usar la vista previa.
+// Quien entra a /wp pasa al sitio, con o sin sesión; el panel (/wp/wp-admin) no se toca.
 add_action(
 	'template_redirect',
 	function () {
-		if ( is_user_logged_in() ) {
+		// Con la sesión abierta también se redirige; solo queda la vista previa de borradores.
+		if ( is_user_logged_in() && ( is_preview() || is_customize_preview() ) ) {
 			return;
 		}
 		nocache_headers();
