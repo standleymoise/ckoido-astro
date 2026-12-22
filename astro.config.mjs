@@ -2,12 +2,12 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages publica el sitio en https://standleymoise.github.io/ckoido-astro/.
+// Dirección de desarrollo: https://ckoido.giftsmg.com/ (Dokploy define SITE_URL y BASE_PATH).
 // Con un dominio propio: SITE_URL=https://ckoido.com BASE_PATH=/ (variables de entorno del build).
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://standleymoise.github.io',
-  base: process.env.BASE_PATH ?? '/ckoido-astro',
+  site: process.env.SITE_URL ?? 'https://ckoido.giftsmg.com',
+  base: process.env.BASE_PATH ?? '/',
   // Permite que los artículos del panel usen imágenes por URL (https):
   // Astro las descarga al construir y las optimiza igual que las locales.
   image: {

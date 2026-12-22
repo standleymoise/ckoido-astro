@@ -2,16 +2,12 @@
 
 Sitio de CK Oído construido con [Astro](https://astro.build) a partir del diseño en Figma «CKOIDO».
 
-**Sitio publicado:** https://standleymoise.github.io/ckoido-astro/
+**Sitio publicado:** https://ckoido.giftsmg.com/
 
-## Publicación (GitHub Pages)
+## Publicación (Dokploy)
 
-Cada push a `main` construye y publica el sitio con `.github/workflows/deploy.yml`.
-El sitio vive en el subdirectorio `/ckoido-astro`, así que todas las rutas internas y
-archivos de `public/` se escriben con `url('/ruta')` de `src/data/sitio.ts`.
-
-Para un dominio propio: configurarlo en *Settings → Pages* del repo y definir en el
-workflow las variables `SITE_URL=https://dominio` y `BASE_PATH=/`.
+Cada cambio que se sube a `main` se publica solo en la tarjeta de Dokploy (`docker-compose.yml`), en 1 a 3 minutos.
+La dirección del sitio se define en Dokploy → Environment (`SITE_URL`, `BASE_PATH`, `WP_URL`).
 
 ## Prueba de e-commerce (Hostinger + WooCommerce)
 
@@ -49,7 +45,7 @@ El mismo código se publica también en modo tienda:
   nuevos y borrados se actualizan solos. El carrito y el checkout siempre usan el precio actual
   porque los calcula WooCommerce. Las fichas de producto (`/nuestro-producto`) y `/productos`
   muestran el precio de la última compilación (push a `main` o Actions → Run workflow).
-- Sin `PUBLIC_TIENDA_URL` (GitHub Pages) todo sigue como antes: no hay `/productos` y los botones
+- Sin `PUBLIC_TIENDA_URL` todo sigue como antes: no hay `/productos` y los botones
   llevan a «Dónde comprar».
 
 ## Comandos
