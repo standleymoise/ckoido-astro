@@ -1,22 +1,6 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { entradasWp, textoWp } from './data/wordpress';
-
-const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      date: z.coerce.date(),
-      excerpt: z.string(),
-      // Opcional: si el artículo no trae foto se usa una de las del blog (ver data/blog.ts).
-      image: image().optional(),
-      imageAlt: z.string().optional(),
-      // Borrador: el artículo queda guardado pero no aparece en el sitio.
-      draft: z.boolean().default(false),
-    }),
-});
 
 /**
  * Testimonios — en WordPress:
@@ -122,4 +106,4 @@ const banners = defineCollection({
   }),
 });
 
-export const collections = { blog, testimonios, banners };
+export const collections = { testimonios, banners };

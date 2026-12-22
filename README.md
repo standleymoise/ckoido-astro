@@ -71,34 +71,25 @@ El mismo código se publica también en modo tienda:
 | `/nuestro-producto/sincerax`  | Sincerax                                   |
 | `/otitis-externa`             | Otitis externa                             |
 | `/reg-cert-pol`               | Registro, certificación y política         |
-| `/blog`, `/blog/<slug>`       | Blog (artículos en `src/content/blog/*.md`) |
+| `/blog`, `/blog/<slug>`       | Blog (artículos de WordPress) |
 | `/contacto`                   | Contacto                                   |
 
 Menú, redes sociales, teléfonos y dirección: `src/data/sitio.ts`.
 
-## Panel de contenido del blog (/admin)
+## Blog (WordPress en /wp)
 
-El blog se edita desde **https://standleymoise.github.io/ckoido-astro/admin/** con
-[Sveltia CMS](https://sveltiacms.app) (compatible con Decap CMS; configuración en `public/admin/config.yml`).
+Los artículos y sus fotos viven en WordPress (base de datos y archivos del servidor), **no en este repositorio**.
+El sitio los lee al construirse (`src/data/blog.ts`, variable `WP_URL`).
 
-**Para entrar:**
+- **Panel:** https://ckoido.giftsmg.com/wp/wp-admin/ → Entradas. Cada artículo usa: título, contenido, fecha,
+  *Extracto* (resumen de la tarjeta) e *Imagen destacada* (con su texto alternativo).
+- **Al publicar, editar o quitar** un artículo, el plugin `wordpress/ckoido-blog` avisa a Dokploy y el sitio se
+  actualiza solo en 1 a 3 minutos. Los borradores no aparecen.
+- **Si WordPress no responde** durante la construcción, queda en línea la versión anterior del sitio.
+- Las visitas que entran a `/wp` pasan al sitio; WordPress no aparece en Google.
 
-1. Crear un token de GitHub (una sola vez, por persona):
-   *GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*.
-   - Repository access: *Only select repositories* → `ckoido-astro`.
-   - Permissions → Repository: **Contents: Read and write** (Metadata se agrega sola).
-   - El botón del panel abre esa página de GitHub con los permisos ya marcados.
-2. En `/admin`, «Iniciar sesión con un token de acceso» y pegar el token. Queda guardado en ese navegador.
-
-**Qué pasa al guardar:** el panel hace un commit en `main` con el artículo (`src/content/blog/<slug>.md`)
-y su imagen (`src/assets/blog/`), y GitHub Actions vuelve a publicar el sitio en 1-2 minutos.
-
-- **Borrador:** con el interruptor «Borrador» activado el artículo se guarda pero no aparece en el sitio
-  (así está «Testing blog», que no forma parte del Figma).
-- **Sin foto:** la imagen es opcional; si falta, la tarjeta usa una foto genérica del blog y el sitio no se rompe.
-
-La persona necesita acceso de escritura al repo (colaboradora en GitHub). En local (`npm run dev`)
-el panel está en `http://localhost:4321/ckoido-astro/admin/index.html` y permite «Trabajar con un repositorio local».
+**Publicación:** una sola tarjeta de Dokploy (Compose) con `frontend` (`/`) y `wordpress` (`/wp`).
+Los cambios de código en `main` se publican con el botón *Deploy* de la tarjeta.
 
 ## Formularios (Formspree)
 
